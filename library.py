@@ -23,6 +23,8 @@ def open_library(parent):
         fg=HEADING_COLOR
     ).pack(pady=20)
 
+    # Load the current user's saved books so the library reflects
+    # changes made in other parts of the app.
     books = load_books()
 
     book_list = tk.Listbox(
@@ -56,6 +58,8 @@ def open_library(parent):
     def show_details(event):
         selection = book_list.curselection()
 
+        # The empty-library message is not a real book, so it should
+        # not be used to access an entry in the saved books list.
         if not selection or not books:
             return
 
@@ -64,6 +68,7 @@ def open_library(parent):
 
         rating = book.get("rating", 0)
 
+        # A rating of 0 represents a book that has not been rated yet.
         if rating == 0:
             rating_text = "Not rated"
         else:
@@ -77,6 +82,7 @@ def open_library(parent):
             )
         )
 
+    # Update the details label whenever the user selects a book.
     book_list.bind("<<ListboxSelect>>", show_details)
 
     return window

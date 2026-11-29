@@ -13,3 +13,4 @@ GENRES = [
     "Psychology",
     "Classics"
 ]
+#List of genres that can be used to categorize books in the application.

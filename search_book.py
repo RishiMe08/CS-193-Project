@@ -45,6 +45,7 @@ def open_search_books(parent):
     result_frame = tk.Frame(window, bg=BG_COLOR)
     result_frame.pack(fill="both", expand=True, padx=20, pady=10)
 
+    # A canvas allows the results area to scroll when the library has many matches.
     canvas = tk.Canvas(
         result_frame,
         bg=BG_COLOR,
@@ -58,6 +59,7 @@ def open_search_books(parent):
 
     results_frame = tk.Frame(canvas, bg=BG_COLOR)
 
+    # Update the scrollable area whenever result cards are added or removed.
     results_frame.bind(
         "<Configure>",
         lambda event: canvas.configure(
@@ -77,8 +79,10 @@ def open_search_books(parent):
     scrollbar.pack(side="right", fill="y")
 
     def search():
+        # Lowercase matching makes searches case-insensitive.
         search_text = search_entry.get().strip().lower()
 
+        # Remove previous results so each search displays only its own matches.
         for widget in results_frame.winfo_children():
             widget.destroy()
 
@@ -92,6 +96,7 @@ def open_search_books(parent):
         books = load_books()
         matches = []
 
+        # Search both fields so users can find books by title or author.
         for book in books:
             title = book.get("title", "").lower()
             author = book.get("author", "").lower()
@@ -115,6 +120,7 @@ def open_search_books(parent):
             author = book.get("author", "Unknown author")
             rating = book.get("rating", "Not rated")
 
+            # Each result gets its own card to keep book details visually grouped.
             card = tk.Frame(
                 results_frame,
                 bg=BUTTON_COLOR,
@@ -162,6 +168,7 @@ def open_search_books(parent):
     )
     search_button.pack(pady=8)
 
+    # Enter triggers the same search as the button for easier keyboard use.
     search_entry.bind("<Return>", lambda event: search())
 
     close_button = tk.Button(

@@ -12,6 +12,8 @@ HEADING_COLOR = "#354F52"
 TEXT_COLOR = "#2F3E46"
 
 
+# Keeping questions and options together makes the survey easy to update
+# without changing the code that creates the question widgets.
 QUESTIONS = [
     {
         "question": "1. What genres do you enjoy?",
@@ -59,6 +61,7 @@ QUESTIONS = [
 def load_preferences():
     file_path = get_preferences_file()
 
+    # A new user may not have saved survey answers yet.
     if not file_path.exists():
         return {}
 
@@ -66,6 +69,8 @@ def load_preferences():
         with open(file_path, "r", encoding="utf-8") as file:
             return json.load(file)
 
+    # Invalid or inaccessible preference files should not prevent
+    # the survey from opening.
     except (json.JSONDecodeError, OSError):
         return {}
 
@@ -84,6 +89,8 @@ def open_survey(parent, on_complete=None, required=False):
     window.configure(bg=BG_COLOR)
 
     if required:
+        # The first-time survey must be completed before the user
+        # can return to the main application.
         window.transient(parent)
         window.grab_set()
         window.protocol("WM_DELETE_WINDOW", lambda: None)
@@ -104,6 +111,8 @@ def open_survey(parent, on_complete=None, required=False):
         fg=TEXT_COLOR
     ).pack(pady=5)
 
+    # Load existing answers so users can update their preferences
+    # without having to complete the survey from scratch.
     saved_preferences = load_preferences()
     listboxes = {}
 
@@ -126,6 +135,8 @@ def open_survey(parent, on_complete=None, required=False):
             question_frame,
             selectmode=tk.MULTIPLE,
             height=4,
+            # Keeps selections in this listbox when the user clicks
+            # another listbox in a different question.
             exportselection=False,
             font=("Arial", 11),
             bg="white",
@@ -141,6 +152,7 @@ def open_survey(parent, on_complete=None, required=False):
             []
         )
 
+        # Restore each saved choice using its position in the options.
         for index, option in enumerate(question["options"]):
             if option in saved_answers:
                 listbox.selection_set(index)
@@ -150,6 +162,8 @@ def open_survey(parent, on_complete=None, required=False):
     def save_survey():
         preferences = {}
 
+        # Store selected choices as lists so users can choose
+        # multiple answers for each question.
         for question, listbox in listboxes.items():
             selected_answers = [
                 listbox.get(index)
@@ -174,6 +188,7 @@ def open_survey(parent, on_complete=None, required=False):
             parent=window
         )
 
+        # Close the survey before continuing to the next app screen.
         window.destroy()
 
         if on_complete:

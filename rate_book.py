@@ -27,6 +27,8 @@ def open_rate_book(parent):
 
     books = load_books()
 
+    # Ratings belong to books in the user's library, so provide
+    # a clear message when there are no books to choose from.
     if not books:
         tk.Label(
             window,
@@ -62,6 +64,7 @@ def open_rate_book(parent):
         fg=TEXT_COLOR
     ).pack(pady=5)
 
+    # Start at 5 so the scale always has a valid rating selected.
     rating = tk.IntVar(value=5)
 
     tk.Scale(
@@ -78,6 +81,7 @@ def open_rate_book(parent):
     def save_rating():
         selection = book_list.curselection()
 
+        # A rating needs a specific book to update.
         if not selection:
             messagebox.showwarning(
                 "Select a Book",
@@ -89,6 +93,8 @@ def open_rate_book(parent):
         index = selection[0]
         books[index]["rating"] = rating.get()
 
+        # Save the updated list so the rating is still available
+        # when the user opens BookMatch again.
         save_books(books)
 
         messagebox.showinfo(

@@ -68,6 +68,8 @@ def open_add_book(parent):
     )
     genre_label.pack(pady=5)
 
+    # A dropdown keeps genre names consistent with the recommendation system.
+    # This prevents spelling differences from affecting genre matching.
     genre_menu = ttk.Combobox(
         window,
         values=GENRES,
@@ -93,6 +95,8 @@ def open_add_book(parent):
         "Want to Read"
     ]
 
+    # New books default to "Want to Read" so the user does not
+    # accidentally mark a book as finished when adding it.
     status_variable = tk.StringVar(
         value="Want to Read"
     )
@@ -115,6 +119,8 @@ def open_add_book(parent):
         genre = genre_menu.get()
         status = status_variable.get()
 
+        # Strip extra spaces and check required fields before saving
+        # so incomplete book entries do not enter the user's library.
         if not title:
             messagebox.showwarning(
                 "Missing Information",
@@ -129,6 +135,8 @@ def open_add_book(parent):
             )
             return
 
+        # Check against the shared genre list rather than only checking
+        # whether the dropdown is non-empty.
         if genre not in GENRES:
             messagebox.showwarning(
                 "Missing Information",
@@ -144,6 +152,7 @@ def open_add_book(parent):
             "rating": 0
         }
 
+        # A rating of 0 means the user has not rated this book yet.
         add_book(book)
 
         messagebox.showinfo(

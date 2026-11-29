@@ -23,6 +23,8 @@ BUTTON_COLOR = "#84A98C"
 HEADING_COLOR = "#354F52"
 TEXT_COLOR = "#2F3E46"
 
+# Keep the API key outside the source code so it is not exposed
+# when the project is shared or uploaded to GitHub.
 load_dotenv()
 API_KEY = os.getenv("GOOGLE_BOOKS_API_KEY")
 
@@ -33,6 +35,8 @@ class SummaryParser(HTMLParser):
         self.parts = []
 
     def handle_data(self, data):
+        # Google Books summaries may contain HTML tags, so collect
+        # only the text that should be shown to the user.
         self.parts.append(data)
 
 
@@ -45,6 +49,8 @@ def clean_summary(summary):
 
     text = " ".join(parser.parts)
     text = unescape(text)
+
+    # Normalize whitespace so summaries are easier to read in the UI.
     text = re.sub(r"\s+", " ", text)
 
     return text.strip()
@@ -56,11 +62,16 @@ def load_preferences():
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             return json.load(file)
+
+    # A missing or invalid preferences file should not prevent
+    # the app from opening the recommendations page.
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
 
 
 def get_list(value):
+    # Preferences may be stored as either a list or comma-separated text,
+    # so convert both formats into one consistent list.
     if isinstance(value, list):
         return [
             str(item).strip()
@@ -81,6 +92,8 @@ def get_list(value):
 def get_preferences_values(preferences, keys):
     values = []
 
+    # Check multiple possible keys because preferences may use
+    # different names for the same type of user response.
     for key in keys:
         values.extend(get_list(preferences.get(key, [])))
 
@@ -101,6 +114,8 @@ def get_book_genres(book):
 
 
 def get_rating(book):
+    # Support different rating field names so books from different
+    # parts of the app can still be used to personalize results.
     rating = book.get(
         "rating",
         book.get("user_rating", book.get("my_rating", 0))
@@ -115,6 +130,8 @@ def get_rating(book):
 def get_liked_books(user_books):
     liked_books = []
 
+    # Ratings of 4 or 5 indicate books the user enjoyed enough
+    # to use as examples for future recommendations.
     for book in user_books:
         if get_rating(book) >= 4:
             liked_books.append(book)
@@ -180,7 +197,8 @@ def make_search_queries(preferences, user_books):
         for genre in get_book_genres(book):
             queries.append("subject:" + genre)
 
-    # Remove duplicate searches.
+    # Remove duplicate searches so the API is not queried repeatedly
+    # for the same preference or author.
     unique_queries = []
     seen = set()
 
@@ -191,6 +209,8 @@ def make_search_queries(preferences, user_books):
             seen.add(query.lower())
             unique_queries.append(query)
 
+    # Limit the number of searches to keep recommendation loading
+    # from making too many requests.
     return unique_queries[:10]
 
 
@@ -219,6 +239,7 @@ def search_google_books(query):
         headers={"User-Agent": "BookMatch/1.0"}
     )
 
+    # Use certifi's certificate bundle to validate the HTTPS connection.
     ssl_context = ssl.create_default_context(
         cafile=certifi.where()
     )
@@ -239,6 +260,8 @@ def search_google_books(query):
 
         title = info.get("title", "").strip()
 
+        # Skip incomplete results because a title is needed
+        # to identify and display a recommendation.
         if not title:
             continue
 
@@ -264,6 +287,8 @@ def get_recommendations():
     preferences = load_preferences()
     user_books = load_books()
 
+    # Build searches from both the survey and reading history
+    # so recommendations can reflect more than one preference.
     queries = make_search_queries(
         preferences,
         user_books
@@ -284,6 +309,8 @@ def get_recommendations():
         try:
             results = search_google_books(query)
         except Exception as error:
+            # One failed query should not prevent results from
+            # other successful searches from being recommended.
             print(f"Google Books search failed: {error}")
             continue
 
@@ -295,9 +322,13 @@ def get_recommendations():
 
             book_id = book.get("id", "")
 
+            # Use title and author as a fallback when the API
+            # does not provide an ID for a result.
             if not book_id:
                 book_id = title + book.get("author", "").lower()
 
+            # A dictionary prevents duplicate API results from
+            # appearing multiple times in the recommendation list.
             found_books[book_id] = book
 
     preferred_genres = get_preferences_values(
@@ -331,6 +362,8 @@ def get_recommendations():
 
     liked_genres = []
 
+    # Collect genres from highly rated books to use as
+    # additional signals when scoring recommendations.
     for book in liked_books:
         liked_genres.extend(get_book_genres(book))
 
@@ -386,6 +419,7 @@ def get_recommendations():
 
         scored_books.append((score, book))
 
+    # Show the strongest matches first.
     scored_books.sort(
         key=lambda item: item[0],
         reverse=True
@@ -444,6 +478,8 @@ def open_recommendations(parent):
 
     book_frame = tk.Frame(canvas, bg=BG_COLOR)
 
+    # Update the scrollable area whenever recommendation cards
+    # are added or their sizes change.
     book_frame.bind(
         "<Configure>",
         lambda event: canvas.configure(
@@ -473,6 +509,8 @@ def open_recommendations(parent):
     )
 
     def display_books():
+        # Clear old cards before refreshing so results do not
+        # accumulate every time the user presses Refresh.
         for widget in book_frame.winfo_children():
             widget.destroy()
 

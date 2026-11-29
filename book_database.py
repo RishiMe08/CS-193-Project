@@ -12,6 +12,8 @@ from urllib.parse import urlencode
 from dotenv import load_dotenv
 
 
+# Load the API key from .env so the key does not need to be written
+# directly into the source code.
 load_dotenv()
 
 API_KEY = os.getenv("GOOGLE_BOOKS_API_KEY")
@@ -39,6 +41,7 @@ class DescriptionParser(HTMLParser):
         self.text = []
 
     def handle_data(self, data):
+        # Keep only the readable text from descriptions that contain HTML.
         self.text.append(data)
 
 
@@ -51,6 +54,8 @@ def clean_description(description):
 
     text = " ".join(parser.text)
     text = unescape(text)
+
+    # Normalize spacing so descriptions display cleanly in the app.
     text = re.sub(r"\s+", " ", text)
 
     return text.strip()
@@ -59,11 +64,14 @@ def clean_description(description):
 def search_books_by_subject(subject, pages=2):
     books = []
 
+    # Without a key, the API cannot be queried, so return an empty result
+    # instead of allowing the rest of the app to fail.
     if not API_KEY:
         print("Google Books API key was not found.")
         print("Check your .env file.")
         return books
 
+    # Use the certificate bundle from certifi to validate the HTTPS request.
     ssl_context = ssl.create_default_context(
         cafile=certifi.where()
     )
@@ -98,6 +106,8 @@ def search_books_by_subject(subject, pages=2):
                     response.read().decode("utf-8")
                 )
 
+        # A failed request for one subject should stop that search,
+        # but still allow the catalog to include books from other subjects.
         except Exception as error:
             print(f"Could not search {subject}: {error}")
             break
@@ -125,6 +135,8 @@ def search_books_by_subject(subject, pages=2):
                 "rating": info.get("averageRating", 0)
             })
 
+        # Pause between requests to reduce the chance of sending
+        # too many API requests in a short period.
         time.sleep(0.5)
 
     return books
@@ -141,12 +153,16 @@ def build_catalog():
         for book in books:
             book_id = book.get("id", "")
 
+            # Some results may not have an API ID, so use the title
+            # and author as a fallback to avoid losing those books.
             if not book_id:
                 book_id = (
                     book["title"].lower()
                     + book["author"].lower()
                 )
 
+            # Using a dictionary prevents the same book from being
+            # added repeatedly when it appears under multiple genres.
             if book_id not in catalog:
                 catalog[book_id] = book
 
@@ -170,9 +186,13 @@ def load_catalog():
         with open(CATALOG_FILE, "r", encoding="utf-8") as file:
             return json.load(file)
 
+    # The app can still open if the catalog has not been created yet
+    # or its JSON contents cannot be read.
     except (FileNotFoundError, json.JSONDecodeError):
         return []
 
 
 if __name__ == "__main__":
+    # Only build the catalog when this file is run directly;
+    # importing it from another part of BookMatch will not start API searches.
     build_catalog()

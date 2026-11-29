@@ -25,6 +25,7 @@ HEADING_FONT = "Edu NSW ACT Cursive"
 
 
 def create_button(parent, text, command):
+    # Use one shared button style so the home page stays visually consistent.
     button = tk.Button(
         parent,
         text=text,
@@ -44,6 +45,8 @@ def create_button(parent, text, command):
 
 
 def show_home():
+    # Rebuild the main page after login instead of keeping
+    # login or survey widgets visible.
     for widget in root.winfo_children():
         widget.destroy()
 
@@ -78,6 +81,8 @@ def show_home():
     )
     card.pack(fill="both", expand=True)
 
+    # Each button opens a separate feature window so the home page
+    # remains the central place to access the app's features.
     create_button(
         card,
         "View Library",
@@ -119,6 +124,8 @@ def show_home():
 
 
 def after_login():
+    # Returning users can go straight to the home page,
+    # while new users complete the survey before continuing.
     if user_has_completed_survey():
         show_home()
     else:
@@ -134,7 +141,8 @@ root.title("BookMatch")
 root.geometry("600x650")
 root.configure(bg=BG_COLOR)
 
-# Set Oswald as the default font for widgets
+# Set shared defaults so widgets across different pages use
+# the same body font without repeating it everywhere.
 root.option_add("*Font", "Oswald 13")
 root.option_add("*Button.Font", "Oswald 14")
 root.option_add("*Label.Font", "Oswald 13")

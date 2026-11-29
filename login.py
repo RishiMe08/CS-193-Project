@@ -18,6 +18,8 @@ BODY_FONT = "Oswald"
 
 
 def open_login(parent, on_login):
+    # Replace the current page so login is displayed without
+    # leaving old widgets from a previous screen behind.
     for widget in parent.winfo_children():
         widget.destroy()
 
@@ -100,6 +102,8 @@ def open_login(parent, on_login):
     )
     password_entry.pack(fill="x", ipady=7, pady=(3, 12))
 
+    # These fields are only shown during registration, keeping
+    # the normal login screen simpler.
     confirm_label = tk.Label(
         card,
         text="Confirm Password",
@@ -122,6 +126,7 @@ def open_login(parent, on_login):
         username = username_entry.get().strip()
         password = password_entry.get()
 
+        # Avoid sending incomplete credentials to the account system.
         if not username or not password:
             messagebox.showerror(
                 "Missing Information",
@@ -148,6 +153,7 @@ def open_login(parent, on_login):
             )
             return
 
+        # Require a minimum password length before creating an account.
         if len(password) < 8:
             messagebox.showerror(
                 "Password Too Short",
@@ -155,6 +161,7 @@ def open_login(parent, on_login):
             )
             return
 
+        # Confirmation helps catch typing mistakes before saving credentials.
         if password != confirm_password:
             messagebox.showerror(
                 "Passwords Do Not Match",
@@ -169,12 +176,16 @@ def open_login(parent, on_login):
                 "Account Created",
                 "Your account has been created!"
             )
+
+            # Log in the new account so the user can continue
+            # into the app without entering their credentials again.
             login_user(username, password)
             on_login()
         else:
             messagebox.showerror("Registration Failed", message)
 
     def show_login():
+        # Hide registration-only fields when switching back to login.
         confirm_label.pack_forget()
         confirm_entry.pack_forget()
 
@@ -186,6 +197,7 @@ def open_login(parent, on_login):
         )
 
     def show_register():
+        # Add password confirmation only when creating an account.
         confirm_label.pack(anchor="w")
         confirm_entry.pack(fill="x", ipady=7, pady=(3, 12))
 
@@ -235,4 +247,5 @@ def open_login(parent, on_login):
     )
     footer.pack(pady=20)
 
+    # Put the cursor in the username field when the page opens.
     username_entry.focus_set()

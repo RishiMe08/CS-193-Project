@@ -1,3 +1,4 @@
+
 import tkinter as tk
 
 
@@ -35,6 +36,8 @@ def open_find_books(parent):
     )
     search_entry.pack(pady=10)
 
+    # Keep the page as a placeholder until online search is implemented,
+    # so users know this feature is planned rather than broken.
     tk.Label(
         window,
         text="Online book search will be added in a later milestone.",
