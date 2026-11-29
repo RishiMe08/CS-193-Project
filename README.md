@@ -134,6 +134,8 @@ The actual recommendations depend on the user's survey answers, saved books, rat
 - [x] Generate recommendations using reading preferences and book ratings.
 - [ ] Continue improving recommendation relevance.
 - [ ] Improve the user interface and add more reading features.
+- [x] Add reading progress tracking
+- [ ] Add daily reading streaks
 
 ## Demo
 
