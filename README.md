@@ -137,7 +137,8 @@ The actual recommendations depend on the user's survey answers, saved books, rat
 
 ## Demo
 
-[Watch the BookMatch video walkthrough](ADD_YOUR_VIDEO_LINK_HERE)
+[Watch the BookMatch video walkthrough]
+
 
 ## Repository
 
