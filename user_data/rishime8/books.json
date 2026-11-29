@@ -11,6 +11,13 @@
         "author": "Susanne Collins",
         "genre": "Science Fiction",
         "status": "Read",
+        "rating": 5
+    },
+    {
+        "title": "Farenheit 451",
+        "author": "Ray Bradbury",
+        "genre": "Science Fiction",
+        "status": "Read",
         "rating": 4
     }
 ]

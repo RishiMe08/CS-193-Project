@@ -37,7 +37,7 @@ def open_login(parent, on_login):
 
     subtitle = tk.Label(
         login_frame,
-        text="Your next favorite book is waiting",
+        text="Your next favorite book is waiting!",
         font=(BODY_FONT, 15),
         bg=BG_COLOR,
         fg=TEXT_COLOR
