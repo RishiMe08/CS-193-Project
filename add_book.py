@@ -172,12 +172,12 @@ def open_add_book(parent):
     )
     save_button.pack(pady=20)
 
-    close_button = tk.Button(
+    back_button = tk.Button(
         window,
-        text="Cancel",
+        text="Back to Home",
         font=("Arial", 12),
         bg="#52796F",
         fg="white",
         command=window.destroy
     )
-    close_button.pack(pady=5)
+    back_button.pack(pady=5)

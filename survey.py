@@ -204,4 +204,17 @@ def open_survey(parent, on_complete=None, required=False):
         width=22
     ).pack(pady=15)
 
+    # The first-time survey is required, so only optional survey
+    # sessions can return to the previous screen without saving.
+    if not required:
+        tk.Button(
+            window,
+            text="Back",
+            command=window.destroy,
+            font=("Arial", 12),
+            bg="#52796F",
+            fg="white",
+            width=22
+        ).pack(pady=(0, 10))
+
     return window

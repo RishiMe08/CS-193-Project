@@ -85,4 +85,14 @@ def open_library(parent):
     # Update the details label whenever the user selects a book.
     book_list.bind("<<ListboxSelect>>", show_details)
 
+    back_button = tk.Button(
+        window,
+        text="Back to Home",
+        font=("Arial", 12),
+        bg="#52796F",
+        fg="white",
+        command=window.destroy
+    )
+    back_button.pack(pady=10)
+
     return window

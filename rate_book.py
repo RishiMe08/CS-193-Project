@@ -38,6 +38,15 @@ def open_rate_book(parent):
             fg=TEXT_COLOR
         ).pack(pady=20)
 
+        tk.Button(
+            window,
+            text="Back to Home",
+            font=("Arial", 12),
+            bg="#52796F",
+            fg="white",
+            command=window.destroy
+        ).pack(pady=10)
+
         return window
 
     book_list = tk.Listbox(
@@ -114,5 +123,14 @@ def open_rate_book(parent):
         fg=TEXT_COLOR,
         width=20
     ).pack(pady=15)
+
+    tk.Button(
+        window,
+        text="Back to Home",
+        font=("Arial", 12),
+        bg="#52796F",
+        fg="white",
+        command=window.destroy
+    ).pack(pady=5)
 
     return window

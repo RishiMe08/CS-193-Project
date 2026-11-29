@@ -171,12 +171,12 @@ def open_search_books(parent):
     # Enter triggers the same search as the button for easier keyboard use.
     search_entry.bind("<Return>", lambda event: search())
 
-    close_button = tk.Button(
+    back_button = tk.Button(
         window,
-        text="Close",
+        text="Back to Home",
         font=("Arial", 12),
         bg="#52796F",
         fg="white",
         command=window.destroy
     )
-    close_button.pack(pady=10)
+    back_button.pack(pady=10)

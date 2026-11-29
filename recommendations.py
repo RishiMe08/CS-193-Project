@@ -593,14 +593,14 @@ def open_recommendations(parent):
     )
     refresh_button.pack(pady=8)
 
-    close_button = tk.Button(
+    back_button = tk.Button(
         window,
-        text="Close",
+        text="Back to Home",
         font=("Arial", 12),
         bg="#52796F",
         fg="white",
         command=window.destroy
     )
-    close_button.pack(pady=10)
+    back_button.pack(pady=10)
 
     display_books()
