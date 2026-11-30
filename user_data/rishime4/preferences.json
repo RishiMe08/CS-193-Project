@@ -1,0 +1,23 @@
+{
+    "1. What genres do you enjoy?": [
+        "Mystery",
+        "Science Fiction",
+        "Adventure"
+    ],
+    "2. What themes interest you?": [
+        "Adventure",
+        "Family"
+    ],
+    "3. What reading style do you prefer?": [
+        "Plot twists",
+        "Character-focused"
+    ],
+    "4. What book length do you prefer?": [
+        "Medium-length books",
+        "Any length"
+    ],
+    "5. What kinds of stories interest you?": [
+        "True stories",
+        "Detective stories"
+    ]
+}

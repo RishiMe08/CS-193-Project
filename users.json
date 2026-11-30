@@ -2,5 +2,17 @@
     "rishime8": {
         "salt": "d59d6f0eec447f4c102616c9a62d4835",
         "password_hash": "57d545369908db9481ffe0fa85cb8975faad174cf73249741c424e5fba22f253"
+    },
+    "rishime9": {
+        "salt": "9c05950dd456cf9eeb06ab3b44496074",
+        "password_hash": "03e7dc577cd03e0e217d206e3fe5ca073885cd15b7214a946cd1337183f030c2"
+    },
+    "rishime2": {
+        "salt": "2375c7eb590c2eb782a505c196c69c9d",
+        "password_hash": "d18cfad38f55b722e4f41afbd8255540468b5dc54a01f5db8ec3d94d3e85ad3a"
+    },
+    "rishime4": {
+        "salt": "0b3108dec8ed40e41e64f1e91274956d",
+        "password_hash": "bc8e94f8ae72a6a57690129d0d899f45419b3c6a693e2eae7868a7c637c4c7cd"
     }
 }

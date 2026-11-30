@@ -11,12 +11,26 @@
         "author": "Susanne Collins",
         "genre": "Science Fiction",
         "status": "Read",
-        "rating": 4
+        "rating": 5
     },
     {
         "title": "Farenheit 451",
         "author": "Ray Bradbury",
         "genre": "Science Fiction",
+        "status": "Read",
+        "rating": 4
+    },
+    {
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "genre": "Romance",
+        "status": "Read",
+        "rating": 4
+    },
+    {
+        "title": "Bad Blood",
+        "author": "Jennifer Lynn Barnes",
+        "genre": "Psychology",
         "status": "Read",
         "rating": 4
     }
